@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050609">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>VENOM V3 PRO</title>
+<style>
+*{box-sizing:border-box}
+:root{
+--green:#baff35;
+--red:#ff587a;
+--muted:#89979e;
+--line:#243039;
+--purple:#b59aff;
+}
+body{
+margin:0;
+background:
+radial-gradient(ellipse at 85% 0%,#183a27,transparent 28%),
+#050609;
+color:#edf6f5;
+font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+min-height:100vh;
+}
+main{
+max-width:600px;
+margin:auto;
+padding:calc(18px + env(safe-area-inset-top))
+15px calc(125px + env(safe-area-inset-bottom));
+}
+.row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:9px;
+}
+.logo{
+font-size:29px;
+font-weight:1000;
+font-style:italic;
+letter-spacing:-1.5px;
+color:var(--green);
+}
+.badge{
+font:10px monospace;
+border:1px solid #36513c;
+background:#102118;
+color:var(--green);
+padding:8px 11px;
+border-radius:30px;
+white-space:nowrap;
+}
+.card{
+background:linear-gradient(135deg,#131b20,#0b1015);
+border:1px solid var(--line);
+border-radius:23px;
+padding:17px;
+margin-top:14px;
+}
+.hero{
+background:
+radial-gradient(ellipse at 90% 0%,#345b20,transparent 62%),
+#101a13;
+border-color:#35562c;
+}
+.label{
+font:11px monospace;
+letter-spacing:1.4px;
+color:#a1b3b5;
+}
+.big{
+font-size:clamp(32px,10vw,48px);
+font-weight:850;
+letter-spacing:-2px;
+margin:12px 0 5px;
+}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.purple{color:var(--purple)}
+.muted,small{
+font-size:12px;
+line-height:1.6;
+color:var(--muted);
+}
+h3{
+font-size:17px;
+margin:0 0 12px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;
+margin-top:15px;
+}
+.stat{
+background:#080e12;
+border:1px solid #202e32;
+border-radius:15px;
+padding:12px 9px;
+}
+.stat b{
+display:block;
+font-size:18px;
+margin-top:4px;
+overflow-wrap:anywhere;
+}
+button,a.btn{
+width:100%;
+display:block;
+background:#18232b;
+border:1px solid #2d3a42;
+border-radius:15px;
+padding:15px 8px;
+color:white;
+font-size:14px;
+font-weight:750;
+text-align:center;
+text-decoration:none;
+cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.primary{
+background:var(--green);
+color:#101805;
+border:none;
+}
+.running{
+background:#153d28;
+border:1px solid #3cbe69;
+color:#7affaa;
+}
+.stop{
+background:#30111c;
+border-color:#542234;
+color:#ff7899;
+}
+.actions{
+display:grid;
+grid-template-columns:1.5fr 1fr;
+gap:10px;
+margin-top:15px;
+}
+.item{
+padding:13px 0;
+border-bottom:1px solid #233039;
+}
+.item:last-child{border:none}
+.name{
+font-weight:800;
+font-size:15px;
+overflow-wrap:anywhere;
+}
+.right{text-align:right}
+.bar{
+height:6px;
+border-radius:10px;
+background:#222e34;
+overflow:hidden;
+margin:10px 0;
+}
+.fill{
+height:100%;
+background:linear-gradient(90deg,#30de91,#bcff37);
+border-radius:10px;
+transition:width .3s;
+}
+.decision{
+background:#080e14;
+border-radius:13px;
+padding:12px;
+margin-top:12px;
+font-size:13px;
+line-height:1.6;
+overflow-wrap:anywhere;
+}
+.token{
+display:grid;
+grid-template-columns:1.4fr 1fr .8fr;
+gap:8px;
+align-items:center;
+}
+.token a{
+color:white;
+text-decoration:none;
+}
+svg{
+width:100%;
+height:90px;
+margin:12px 0;
+display:block;
+}
+nav{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:min(100%,600px);
+display:grid;
+grid-template-columns:repeat(5,1fr);
+background:#0b1014f5;
+padding:11px 3px
+calc(12px + env(safe-area-inset-bottom));
+border-top:1px solid var(--line);
+backdrop-filter:blur(20px);
+z-index:5;
+}
+nav button{
+background:none;
+border:none;
+font-size:11px;
+padding:4px;
+color:#849198;
+}
+nav span{
+display:block;
+font-size:22px;
+margin-bottom:5px;
+}
+nav button.active{color:var(--green)}
+#status{
+font:11px/1.6 monospace;
+margin-top:12px;
+color:#a4b7bc;
+}
+#warning{
+font-size:12px;
+line-height:1.6;
+color:#ffca67;
+}
+#toast{
+position:fixed;
+top:calc(20px + env(safe-area-inset-top));
+left:5%;
+width:90%;
+padding:15px;
+border-radius:16px;
+background:#173a28;
+border:1px solid #4be68a;
+color:#d6ffe4;
+z-index:20;
+font-weight:700;
+font-size:13px;
+}
+.dot{
+width:7px;
+height:7px;
+border-radius:50%;
+display:inline-block;
+background:var(--green);
+animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+50%{opacity:.25}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="toast" hidden></div>
+
+<main>
+<header class="row">
+<div class="logo">☣ VENOM</div>
+<div class="badge">V3 // MOBILE PRO</div>
+</header>
+
+<div id="status">INITIALIZING MARKET CONNECTION...</div>
+<div id="warning"></div>
+
+<section id="home">
+
+<div class="card hero">
+<div class="row">
+<span class="label">PAPER PORTFOLIO</span>
+<span class="badge" id="mode">OFFLINE</span>
+</div>
+
+<div class="big" id="total">$400.00</div>
+<div class="green" id="pnl">$0.00 P&L</div>
+
+<div id="mainChart"></div>
+
+<div class="grid">
+<div class="stat">
+<small>Tokens</small><b id="count">0</b>
+</div>
+<div class="stat">
+<small>Positions</small><b id="opens">0</b>
+</div>
+<div class="stat">
+<small>Trades</small><b id="closed">0</b>
+</div>
+</div>
+</div>
+
+<div class="actions">
+<button class="primary" id="start">⚡ START ENGINE</button>
+<button class="stop" id="stop">■ STOP</button>
+</div>
+
+<div class="card">
+<div class="row">
+<h3>📡 LIVE SCANNER</h3>
+<span class="badge" id="clock">15s</span>
+</div>
+
+<div class="bar">
+<div id="scanbar" class="fill" style="width:0%"></div>
+</div>
+
+<div class="item row">
+<small>Successful scans</small>
+<b id="scans">0</b>
+</div>
+<div class="item row">
+<small>Markets with enough history</small>
+<b id="ready">0</b>
+</div>
+<div class="item row">
+<small>Liquidity below $25K</small>
+<b id="rejected">0</b>
+</div>
+<div class="item row">
+<small>Matching strategy signals</small>
+<b id="qualified" class="green">0</b>
+</div>
+<div class="item row">
+<small>Last market update</small>
+<b id="last">—</b>
+</div>
+</div>
+
+<div class="card">
+<h3>🏆 STRATEGY COMPETITION</h3>
+<div id="leaderboard"></div>
+</div>
+
+<div class="card">
+<h3>⚡ MARKET MOVERS</h3>
+<div id="preview"></div>
+</div>
+
+<div class="card">
+<h3>🛡 GUARDIAN PROTECTION</h3>
+<div class="item row">
+<small>Real execution</small>
+<b class="green">DISABLED</b>
+</div>
+<div class="item row">
+<small>Daily pause threshold</small><b>−3%</b>
+</div>
+<div class="item row">
+<small>Drawdown shutdown</small><b>−15%</b>
+</div>
+<div class="item row">
+<small>Estimated costs</small><b>1.5% / side</b>
+</div>
+<div class="item row">
+<small>Maximum open positions</small><b>3</b>
+</div>
+<small>
+Thresholds are not guaranteed loss limits.
+Execution is simulated using reported prices.
+</small>
+</div>
+
+</section>
+
+<section id="radar" hidden>
+<div class="card">
+<h3>📡 TOKEN RADAR</h3>
+<p class="muted">
+Ranked by recent observed price movement.
+Not investment recommendations.
+Tap a token for its DEX Screener chart.
+</p>
+<div id="markets"></div>
+</div>
+</section>
+
+<section id="bots" hidden>
+<div id="strategies"></div>
+<div class="card">
+<h3>📍 OPEN PAPER POSITIONS</h3>
+<div id="positions"></div>
+</div>
+</section>
+
+<section id="trades" hidden>
+<div class="card">
+<h3>📊 CLOSED TRADES</h3>
+<div id="history"></div>
+</div>
+<div class="card">
+<h3>🧬 ENGINE ACTIVITY</h3>
+<div id="events"></div>
+</div>
+</section>
+
+<section id="settings" hidden>
+
+<div class="card">
+<h3>👻 Phantom Wallet</h3>
+<p class="muted">
+V3 is paper-only. Your existing V1 wallet screen
+is available separately. It may require reconnecting.
+</p>
+<a class="btn" href="./index.html">Open Wallet Screen</a>
+</div>
+
+<div class="card">
+<h3>⚙ ENGINE SETTINGS</h3>
+<div class="item row">
+<small>Market polling</small><b>15 seconds</b>
+</div>
+<div class="item row">
+<small>Storage</small><b id="storage">Checking</b>
+</div>
+<div class="item row">
+<small>Screen awake</small><b id="awake">OFF</b>
+</div>
+<div class="item row">
+<small>Trading mode</small><b>PAPER</b>
+</div>
+
+<button id="wake">Keep Screen Awake</button>
+<br>
+<button id="refresh">Refresh Market Data</button>
+<br>
+<button id="export">Export Trade History</button>
+</div>
+
+<div class="card">
+<h3>📁 DATA MANAGEMENT</h3>
+<p class="muted">
+Portfolios and observations are stored in this browser.
+Clearing browser data removes them.
+Do not run multiple copies simultaneously.
+</p>
+<button class="stop" id="reset">
+Reset Virtual Portfolios
+</button>
+</div>
+
+<div class="card">
+<h3>Previous versions</h3>
+<a class="btn" href="./v2.html">Open VENOM V2</a>
+</div>
+
+</section>
+
+<p class="muted">
+VENOM V3 • PAPER TRADING ONLY<br>
+Market data: DEX Screener<br>
+No private keys. No real transactions.<br>
+Keep this page visible for reliable operation.
+</p>
+
+</main>
+
+<nav>
+<button class="active" data-page="home">
+<span>⌂</span>Home</button>
+<button data-page="radar">
+<span>◎</span>Radar</button>
+<button data-page="bots">
+<span>☣</span>Bots</button>
+<button data-page="trades">
+<span>▥</span>Trades</button>
+<button data-page="settings">
+<span>⚙</span>Settings</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const API="https://api.dexscreener.com";
+const SOL="So11111111111111111111111111111111111111112";
+const VALID=/^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const KEY="venom-v3-competition-01";
+const COST=.015;
+const INTERVAL=15000;
+const DAY=()=>new Date().toISOString().slice(0,10);
+
+const configs=[
+{
+name:"FLASH",icon:"⚡",
+strategy:"Fast momentum",
+size:2,tp:.06,sl:.04,
+hold:300000,liq:25000,
+volume:5000,need:4,threshold:.018
+},
+{
+name:"COBRA",icon:"🐍",
+strategy:"Momentum breakout",
+size:3,tp:.12,sl:.06,
+hold:1800000,liq:50000,
+volume:10000,need:8,threshold:.035
+},
+{
+name:"PHANTOM",icon:"🧠",
+strategy:"Patient trend",
+size:3,tp:.15,sl:.08,
+hold:7200000,liq:100000,
+volume:20000,need:20,threshold:.025
+},
+{
+name:"GUARDIAN",icon:"🛡️",
+strategy:"Cash benchmark",
+size:0,tp:0,sl:0,
+hold:0,liq:0,volume:0,
+need:0,threshold:0
+}
+];
+
+const initial=()=>({
+bots:configs.map(()=>({
+cash:100,pos:null,
+wins:0,trades:0,
+peak:100,maxDD:0,
+day:DAY(),dayStart:100,
+paused:false,shutdown:false,
+cooldown:0,curve:[100]
+})),
+history:[],
+events:[],
+series:{},
+curve:[400],
+scans:0
+});
+
+let db=initial();
+let storageOK=true;
+
+try{
+const saved=localStorage.getItem(KEY);
+if(saved){
+const parsed=JSON.parse(saved);
+if(!Array.isArray(parsed.bots)||
+parsed.bots.length!==4||
+!parsed.series)throw Error();
+db=parsed;
+}
+}catch{
+storageOK=false;
+}
+
+let running=false;
+let busy=false;
+let market=[];
+let quotes=new Map();
+let tracked=[SOL];
+let lastDiscovery=0;
+let nextScan=Date.now();
+let lastSuccess=0;
+let toastTimer;
+let wakeLock=null;
+let wakeWanted=false;
+
+const money=n=>Number.isFinite(n)?
+n.toLocaleString("en-US",{
+style:"currency",currency:"USD"
+}):"—";
+
+const compact=n=>Number.isFinite(n)?
+"$"+Intl.NumberFormat("en",{
+notation:"compact",
+maximumFractionDigits:2
+}).format(n):"—";
+
+const pct=n=>Number.isFinite(n)?
+(n*100).toFixed(2)+"%":"—";
+
+function esc(x){
+return String(x).replace(/[&<>"']/g,
+c=>({"&":"&amp;","<":"&lt;",
+">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function save(){
+try{
+if(!storageOK)throw Error();
+localStorage.setItem(KEY,JSON.stringify(db));
+return true;
+}catch{
+storageOK=false;
+running=false;
+$("warning").textContent=
+"Storage error. Trading stopped to protect your records.";
+return false;
+}
+}
+
+function notify(message){
+$("toast").textContent=message;
+$("toast").hidden=false;
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>{
+$("toast").hidden=true;
+},4500);
+}
+
+function log(message,popup=false){
+db.events.unshift({
+time:Date.now(),message
+});
+db.events=db.events.slice(0,150);
+if(popup)notify(message);
+}
+
+async function get(path){
+const controller=new AbortController();
+const timer=setTimeout(()=>controller.abort(),12000);
+try{
+const r=await fetch(API+path,{
+cache:"no-store",
+signal:controller.signal
+});
+if(!r.ok)throw Error();
+return await r.json();
+}finally{
+clearTimeout(timer);
+}
+}
+
+async function discover(){
+const response=await Promise.allSettled([
+get("/token-profiles/latest/v1"),
+get("/token-boosts/latest/v1"),
+get("/token-boosts/top/v1")
+]);
+
+const found=new Set([SOL]);
+for(const r of response){
+if(r.status!=="fulfilled"||
+!Array.isArray(r.value))continue;
+
+for(const item of r.value){
+if(item.chainId==="solana"&&
+VALID.test(item.tokenAddress||""))
+found.add(item.tokenAddress);
+}
+}
+
+if(found.size>1)
+tracked=[...found].slice(0,60);
+
+lastDiscovery=Date.now();
+}
+
+function normalize(p){
+const mint=p.baseToken?.address;
+const pair=p.pairAddress;
+const price=Number(p.priceUsd);
+
+if(!VALID.test(mint||"")||
+!VALID.test(pair||"")||
+!Number.isFinite(price)||price<=0)
+return null;
+
+return {
+mint,pair,price,
+symbol:String(p.baseToken.symbol||"?").slice(0,16),
+liq:Number(p.liquidity?.usd)||0,
+volume:Number(p.volume?.h1)||0,
+change:Number.isFinite(p.priceChange?.m5)?
+p.priceChange.m5:null,
+dex:String(p.dexId||""),
+time:Date.now()
+};
+}
+
+function observations(q){
+const a=db.series[q.pair];
+return Array.isArray(a)?a:[];
+}
+
+function addObservation(q){
+let list=observations(q);
+const last=list.at(-1);
+
+if(last&&(
+q.time-last.time>60000||
+q.time<last.time
+))list=[];
+
+if(!list.length||
+q.time-list.at(-1).time>=12000){
+list.push({
+price:q.price,time:q.time
+});
+}
+
+db.series[q.pair]=list.slice(-25);
+}
+
+function move(q,n){
+const list=observations(q);
+if(list.length<n)return null;
+return list.at(-1).price/list.at(-n).price-1;
+}
+
+function evaluate(i,q){
+const c=configs[i];
+const list=observations(q);
+
+if(q.liq<c.liq)
+return {ok:false,reason:"Liquidity below threshold"};
+
+if(q.volume<c.volume)
+return {ok:false,reason:"Low hourly volume"};
+
+if(list.length<c.need)
+return {ok:false,reason:"Collecting price observations"};
+
+const m=move(q,c.need);
+
+if(m<c.threshold)
+return {ok:false,reason:"Momentum below target"};
+
+if(i===2){
+const recent=list.slice(-5)
+.reduce((a,b)=>a+b.price,0)/5;
+const older=list.slice(-20,-10)
+.reduce((a,b)=>a+b.price,0)/10;
+
+if(recent<=older)
+return {ok:false,reason:"Trend not confirmed"};
+}
+
+return {ok:true,reason:"Entry conditions met"};
+}
+
+function quoteFor(b){
+if(!b.pos)return null;
+
+const q=quotes.get(b.pos.pair);
+if(!q||q.mint!==b.pos.mint||
+Date.now()-q.time>45000||
+q.liq<100)return null;
+
+return q;
+}
+
+function equity(b){
+if(!b.pos)return b.cash;
+
+const q=quoteFor(b);
+if(!q)return null;
+
+return b.cash+b.pos.qty*q.price*(1-COST);
+}
+
+function updateRisk(b,eq){
+if(!Number.isFinite(eq))return;
+
+if(b.day!==DAY()){
+b.day=DAY();
+b.dayStart=eq;
+b.paused=false;
+}
+
+b.peak=Math.max(b.peak,eq);
+const dd=1-eq/b.peak;
+b.maxDD=Math.max(b.maxDD,dd);
+
+if(eq<=b.dayStart*.97)b.paused=true;
+if(dd>=.15)b.shutdown=true;
+}
+
+function closeTrade(i,q,reason){
+const b=db.bots[i];
+const c=configs[i];
+const p=b.pos;
+
+if(!p||!q)return;
+
+const proceeds=p.qty*q.price*(1-COST);
+const profit=proceeds-p.cost;
+
+b.cash+=proceeds;
+b.trades++;
+if(profit>0)b.wins++;
+
+db.history.unshift({
+bot:c.name,
+symbol:p.symbol,
+mint:p.mint,
+entry:p.entry,
+exit:q.price,
+cost:p.cost,
+profit,
+reason,
+opened:p.opened,
+closed:Date.now()
+});
+
+db.history=db.history.slice(0,500);
+
+log(c.name+" PAPER EXIT "+p.symbol+
+" "+money(profit)+" • "+reason,true);
+
+b.pos=null;
+b.cooldown=Date.now()+60000;
+updateRisk(b,b.cash);
+}
+
+function processBots(){
+for(let i=0;i<3;i++){
+const b=db.bots[i];
+const c=configs[i];
+const eq=equity(b);
+
+if(eq===null)continue;
+updateRisk(b,eq);
+
+if(b.pos){
+const q=quoteFor(b);
+if(!q)continue;
+
+const proceeds=b.pos.qty*q.price*(1-COST);
+const change=proceeds/b.pos.cost-1;
+
+let reason="";
+
+if(b.shutdown)reason="Drawdown threshold";
+else if(b.paused)reason="Daily threshold";
+else if(change>=c.tp)reason="Take profit";
+else if(change<=-c.sl)reason="Stop threshold";
+else if(Date.now()-b.pos.opened>=c.hold)
+reason="Time exit";
+
+if(reason)closeTrade(i,q,reason);
+continue;
+}
+
+if(b.paused||b.shutdown||
+b.cash<c.size||
+Date.now()<b.cooldown)continue;
+
+const candidates=market.filter(q=>evaluate(i,q).ok);
+
+candidates.sort((a,b)=>
+(move(b,c.need)||0)-(move(a,c.need)||0)
+);
+
+const q=candidates[0];
+if(!q)continue;
+
+b.cash-=c.size;
+
+b.pos={
+mint:q.mint,
+pair:q.pair,
+symbol:q.symbol,
+entry:q.price,
+cost:c.size,
+qty:c.size*(1-COST)/q.price,
+opened:Date.now()
+};
+
+log(c.name+" PAPER BUY "+q.symbol+
+" "+money(c.size),true);
+
+updateRisk(b,equity(b));
+}
+}
+
+async function scan(){
+if(busy||document.hidden)return;
+
+busy=true;
+
+try{
+if(Date.now()-lastDiscovery>90000)
+await discover();
+
+const open=db.bots.filter(b=>b.pos)
+.map(b=>b.pos.mint);
+
+const addresses=[...new Set([...open,...tracked])]
+.slice(0,60);
+
+const requests=[];
+
+for(let i=0;i<addresses.length;i+=30){
+requests.push(get(
+"/tokens/v1/solana/"+
+addresses.slice(i,i+30).join(",")
+));
+}
+
+const results=await Promise.allSettled(requests);
+
+const current=new Map();
+const best=new Map();
+
+for(const result of results){
+if(result.status!=="fulfilled"||
+!Array.isArray(result.value))continue;
+
+for(const p of result.value){
+const q=normalize(p);
+if(!q||!addresses.includes(q.mint))continue;
+
+current.set(q.pair,q);
+
+const prev=best.get(q.mint);
+if(!prev||q.liq>prev.liq)
+best.set(q.mint,q);
+}
+}
+
+const missing=[...new Set(
+db.bots.filter(b=>b.pos&&!current.has(b.pos.pair))
+.map(b=>b.pos.pair)
+)];
+
+if(missing.length){
+try{
+const extra=await get(
+"/latest/dex/pairs/solana/"+missing.join(",")
+);
+
+for(const p of extra.pairs||[]){
+const q=normalize(p);
+if(q&&missing.includes(q.pair))
+current.set(q.pair,q);
+}
+}catch{}
+}
+
+quotes=current;
+
+market=[...best.values()].filter(q=>q.liq>0);
+
+if(!quotes.size)throw Error();
+
+for(const q of market)addObservation(q);
+
+for(const [pair,list] of Object.entries(db.series)){
+if(!Array.isArray(list)||!list.length||
+Date.now()-list.at(-1).time>600000)
+delete db.series[pair];
+}
+
+market.sort((a,b)=>
+(b.change??-Infinity)-(a.change??-Infinity)
+);
+
+lastSuccess=Date.now();
+db.scans++;
+
+if(running&&storageOK&&!document.hidden){
+processBots();
+
+const values=db.bots.map(equity);
+
+for(let i=0;i<4;i++){
+if(Number.isFinite(values[i])){
+db.bots[i].curve.push(values[i]);
+db.bots[i].curve=db.bots[i].curve.slice(-300);
+}
+}
+
+if(values.every(Number.isFinite)){
+db.curve.push(values.reduce((a,b)=>a+b,0));
+db.curve=db.curve.slice(-300);
+}
+}
+
+save();
+
+$("status").textContent=
+"CONNECTED • "+market.length+
+" MARKETS • "+new Date().toLocaleTimeString();
+
+}catch{
+market=[];
+quotes.clear();
+
+$("status").textContent=
+"MARKET DATA UNAVAILABLE • EXECUTION PAUSED";
+
+}finally{
+busy=false;
+nextScan=Date.now()+INTERVAL;
+render();
+}
+}
+
+function chart(values,base){
+const list=values.slice(-150);
+
+const lo=Math.min(...list,base);
+const hi=Math.max(...list,base);
+
+const points=list.length<2?
+"0,45 300,45":
+list.map((v,i)=>
+(i*300/(list.length-1))+","+
+(hi===lo?45:
+82-74*(v-lo)/(hi-lo))
+).join(" ");
+
+const color=list.at(-1)>=base?
+"#baff35":"#ff587a";
+
+return `<svg viewBox="0 0 300 90"
+preserveAspectRatio="none">
+<polyline points="${points}"
+fill="none" stroke="${color}"
+stroke-width="2.6"
+stroke-linecap="round"
+stroke-linejoin="round"/>
+</svg>`;
+}
+
+function tokenRows(list){
+if(!list.length)
+return '<p class="muted">Waiting for market data.</p>';
+
+return `<div class="token item label">
+<span>TOKEN</span>
+<span>LIQUIDITY</span>
+<span class="right">5 MIN</span>
+</div>`+list.map(q=>{
+
+const pump=q.dex.toLowerCase().includes("pump")?
+`<br><a href="https://pump.fun/coin/${q.mint}"
+target="_blank" rel="noopener noreferrer">
+<small class="purple">Pump.fun ↗</small></a>`:"";
+
+return `<div class="token item">
+<div>
+<a class="name"
+href="https://dexscreener.com/solana/${q.pair}"
+target="_blank" rel="noopener noreferrer">
+${esc(q.symbol)} ↗</a><br>
+<small>$${q.price.toPrecision(4)}</small>
+${pump}
+</div>
+<div>${compact(q.liq)}<br>
+<small>Vol ${compact(q.volume)}</small>
+</div>
+<div class="right ${q.change>=0?"green":"red"}">
+${q.change===null?"—":q.change.toFixed(2)+"%"}
+</div>
+</div>`;
+
+}).join("");
+}
+
+function diagnosis(i){
+const c=configs[i];
+const b=db.bots[i];
+
+if(i===3)return {
+text:"Holding cash to compare trading performance.",
+progress:100
+};
+
+if(b.shutdown)return {
+text:"Drawdown shutdown. No new entries.",
+progress:0
+};
+
+if(b.paused)return {
+text:"Daily loss pause until next UTC day.",
+progress:0
+};
+
+if(b.pos){
+const q=quoteFor(b);
+
+if(!q)return {
+text:"Position quote missing. Exit unavailable.",
+progress:0
+};
+
+const returnRate=
+b.pos.qty*q.price*(1-COST)/b.pos.cost-1;
+
+return {
+text:"Holding "+b.pos.symbol+
+" • Net "+pct(returnRate),
+progress:Math.min(100,
+100*(Date.now()-b.pos.opened)/c.hold)
+};
+}
+
+if(!running)return {
+text:"Engine stopped.",
+progress:0
+};
+
+if(!market.length)return {
+text:"Waiting for fresh market data.",
+progress:0
+};
+
+if(Date.now()<b.cooldown)return {
+text:"Cooling down after trade.",
+progress:0
+};
+
+const eligible=market.filter(q=>
+q.liq>=c.liq&&q.volume>=c.volume
+);
+
+if(!eligible.length)return {
+text:"No token passes liquidity and volume filters.",
+progress:0
+};
+
+const maxSamples=Math.max(
+...eligible.map(q=>observations(q).length)
+);
+
+const ready=eligible.filter(q=>
+observations(q).length>=c.need
+);
+
+if(!ready.length)return {
+text:"Collecting observations: "+
+Math.min(maxSamples,c.need)+"/"+c.need,
+progress:100*Math.min(1,maxSamples/c.need)
+};
+
+ready.sort((a,b)=>
+move(b,c.need)-move(a,c.need)
+);
+
+const q=ready[0];
+const m=move(q,c.need);
+const result=evaluate(i,q);
+
+return {
+text:q.symbol+" • "+pct(m)+
+" observed / "+pct(c.threshold)+
+" required. "+result.reason,
+progress:100
+};
+}
+
+function render(){
+const values=db.bots.map(equity);
+const known=values.every(Number.isFinite);
+const total=known?
+values.reduce((a,b)=>a+b,0):null;
+
+$("mode").innerHTML=running?
+'<span class="dot"></span> ACTIVE':
+"STOPPED";
+
+$("start").textContent=running?
+"● BOTS RUNNING":"⚡ START ENGINE";
+
+$("start").className=running?"running":"primary";
+
+$("total").textContent=money(total);
+
+$("pnl").textContent=known?
+money(total-400)+" P&L":
+"Missing position quote";
+
+$("pnl").className=known&&total<400?"red":"green";
+
+$("mainChart").innerHTML=chart(db.curve,400);
+
+$("count").textContent=market.length;
+$("opens").textContent=db.bots.filter(b=>b.pos).length;
+$("closed").textContent=db.bots.reduce(
+(a,b)=>a+b.trades,0
+);
+
+$("scans").textContent=db.scans;
+
+$("ready").textContent=market.filter(q=>
+observations(q).length>=4
+).length;
+
+$("rejected").textContent=market.filter(q=>
+q.liq<25000
+).length;
+
+$("qualified").textContent=market.filter(q=>
+[0,1,2].some(i=>evaluate(i,q).ok)
+).length;
+
+$("last").textContent=lastSuccess?
+new Date(lastSuccess).toLocaleTimeString():"—";
+
+$("storage").textContent=storageOK?
+"LOCAL":"ERROR";
+
+$("awake").textContent=wakeLock?
+"ON":"OFF";
+
+if(storageOK){
+$("warning").textContent=!known?
+"Missing position price. Equity cannot be calculated.":
+running?
+"Paper execution only • Keep this page visible.":
+"Engine stopped. Open positions are not managed.";
+}
+
+const rows=configs.map((c,i)=>({
+...c,b:db.bots[i],eq:values[i],i
+}));
+
+$("leaderboard").innerHTML=[...rows]
+.sort((a,b)=>(b.eq??-1)-(a.eq??-1))
+.map(x=>`<div class="item row">
+<div>
+<div class="name">${x.icon} ${x.name}</div>
+<small>${x.strategy}</small>
+</div>
+<div class="right">
+<b>${money(x.eq)}</b><br>
+<small class="${x.eq!==null&&x.eq<100?"red":"green"}">
+${x.eq===null?"No quote":money(x.eq-100)}
+</small>
+</div></div>`).join("");
+
+$("strategies").innerHTML=rows.map(x=>{
+const b=x.b;
+const d=diagnosis(x.i);
+
+const state=x.i===3?"BENCHMARK":
+b.shutdown?"SHUTDOWN":
+b.paused?"PAUSED":
+b.pos?"HOLDING":
+running?"SCANNING":"OFF";
+
+return `<div class="card">
+<div class="row">
+<div class="name">${x.icon} ${x.name}</div>
+<span class="badge">${state}</span>
+</div>
+<p class="muted">${x.strategy}</p>
+<div class="row">
+<b style="font-size:24px">${money(x.eq)}</b>
+<b class="${x.eq!==null&&x.eq<100?"red":"green"}">
+${x.eq===null?"—":money(x.eq-100)}
+</b>
+</div>
+
+${chart(b.curve,100)}
+
+<div class="grid">
+<div class="stat">
+<small>Trades</small>
+<b>${b.trades}</b>
+</div>
+<div class="stat">
+<small>Win rate</small>
+<b>${b.trades?
+(100*b.wins/b.trades).toFixed(0)+"%":"—"}</b>
+</div>
+<div class="stat">
+<small>Max DD</small>
+<b>${pct(b.maxDD)}</b>
+</div>
+</div>
+
+${x.i===3?"":`
+<div class="item row">
+<small>Virtual size</small><b>${money(x.size)}</b>
+</div>
+<div class="item row">
+<small>Profit target</small>
+<b class="green">${pct(x.tp)}</b>
+</div>
+<div class="item row">
+<small>Stop threshold</small>
+<b class="red">−${pct(x.sl)}</b>
+</div>
+<div class="item row">
+<small>Maximum hold target</small>
+<b>${x.hold/60000} min</b>
+</div>`}
+
+<div class="decision">
+<span class="label">ENGINE DECISION</span><br>
+${esc(d.text)}
+<div class="bar">
+<div class="fill"
+style="width:${Math.max(0,Math.min(100,d.progress))}%">
+</div>
+</div>
+<small>
+${x.i===3?"Cash benchmark":
+b.pos?"Holding-time progress":"Observation readiness"}
+</small>
+</div>
+</div>`;
+}).join("");
+
+$("positions").innerHTML=rows.filter(x=>x.b.pos)
+.map(x=>{
+const p=x.b.pos;
+const q=quoteFor(x.b);
+const result=q?
+p.qty*q.price*(1-COST)-p.cost:null;
+
+return `<div class="item">
+<div class="row">
+<div>
+<b>${x.name} / ${esc(p.symbol)}</b><br>
+<small>${money(p.cost)} position</small>
+</div>
+<b class="${result!==null&&result<0?"red":"green"}">
+${money(result)}</b>
+</div>
+<p class="muted">
+Opened ${new Date(p.opened).toLocaleTimeString()}
+</p>
+<button data-exit="${x.i}">Close paper position</button>
+</div>`;
+}).join("")||
+'<p class="muted">No open positions.</p>';
+
+$("preview").innerHTML=tokenRows(market.slice(0,5));
+$("markets").innerHTML=tokenRows(market);
+
+$("history").innerHTML=db.history.slice(0,100)
+.map(t=>`<div class="item row">
+<div>
+<b>${esc(t.bot)} / ${esc(t.symbol)}</b><br>
+<small>${esc(t.reason)}<br>
+${new Date(t.closed).toLocaleString()}
+</small>
+</div>
+<b class="${t.profit>=0?"green":"red"}">
+${money(t.profit)}
+</b>
+</div>`).join("")||
+'<p class="muted">No closed trades yet.</p>';
+
+$("events").innerHTML=db.events.slice(0,60)
+.map(e=>`<div class="item">
+<small>${new Date(e.time).toLocaleTimeString()}</small>
+<br>${esc(e.message)}
+</div>`).join("")||
+'<p class="muted">Ready to start.</p>';
+}
+
+$("positions").addEventListener("click",e=>{
+const button=e.target.closest("[data-exit]");
+if(!button)return;
+
+const i=Number(button.dataset.exit);
+const b=db.bots[i];
+const q=quoteFor(b);
+
+if(!q){
+notify("Cannot close: fresh quote unavailable.");
+return;
+}
+
+closeTrade(i,q,"Manual paper exit");
+save();
+render();
+});
+
+document.querySelectorAll("nav button").forEach(button=>{
+button.onclick=()=>{
+for(const id of [
+"home","radar","bots","trades","settings"
+])$(id).hidden=id!==button.dataset.page;
+
+document.querySelectorAll("nav button")
+.forEach(b=>b.classList.toggle("active",b===button));
+
+window.scrollTo(0,0);
+};
+});
+
+$("start").onclick=()=>{
+if(running){
+notify("Bots are already running.");
+return;
+}
+
+if(!save())return;
+
+running=true;
+log("Competition engine activated.",true);
+save();
+render();
+scan();
+};
+
+$("stop").onclick=()=>{
+running=false;
+log("Engine stopped. Virtual positions retained.",true);
+save();
+render();
+};
+
+$("refresh").onclick=()=>scan();
+
+async function requestWake(){
+try{
+if(!("wakeLock" in navigator))throw Error();
+wakeLock=await navigator.wakeLock.request("screen");
+wakeLock.addEventListener("release",()=>{
+wakeLock=null;
+$("awake").textContent="OFF";
+});
+$("awake").textContent="ON";
+notify("Screen wake request active.");
+}catch{
+notify("Screen wake lock unavailable on this device.");
+}
+}
+
+$("wake").onclick=async()=>{
+if(wakeLock){
+wakeWanted=false;
+await wakeLock.release();
+wakeLock=null;
+}else{
+wakeWanted=true;
+await requestWake();
+}
+};
+
+$("export").onclick=()=>{
+const blob=new Blob([
+JSON.stringify(db.history,null,2)
+],{type:"application/json"});
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+
+a.href=url;
+a.download="venom-paper-trades.json";
+a.click();
+
+setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+
+$("reset").onclick=()=>{
+if(running){
+alert("Stop the engine first.");
+return;
+}
+
+if(!confirm(
+"Delete all V3 virtual balances and trade history?"
+))return;
+
+try{
+localStorage.removeItem(KEY);
+location.reload();
+}catch{
+alert("Storage unavailable.");
+}
+};
+
+document.addEventListener("visibilitychange",()=>{
+if(!document.hidden){
+if(wakeWanted&&!wakeLock)requestWake();
+scan();
+}
+});
+
+setInterval(()=>{
+const remaining=Math.max(0,nextScan-Date.now());
+
+$("clock").textContent=busy?
+"SCANNING":Math.ceil(remaining/1000)+"s";
+
+$("scanbar").style.width=busy?
+"100%":
+Math.max(0,100-100*remaining/INTERVAL)+"%";
+
+if(lastSuccess&&Date.now()-lastSuccess>45000&&
+(market.length||quotes.size)){
+market=[];
+quotes.clear();
+
+$("status").textContent=
+"STALE MARKET FEED • EXECUTION PAUSED";
+
+render();
+}
+
+if(!busy&&!document.hidden&&remaining===0)
+scan();
+
+},1000);
+
+save();
+render();
+scan();
+</script>
+</body>
+</html>
