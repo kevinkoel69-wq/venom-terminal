@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>VENOM X</title>
+<style>
+*{box-sizing:border-box}
+:root{
+--bg:#080a10;
+--panel:#10141e;
+--line:#202738;
+--text:#eef2ff;
+--muted:#818da8;
+--cyan:#36e5de;
+--violet:#a78bfa;
+--green:#35e3a0;
+--red:#ff6184;
+}
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+font-variant-numeric:tabular-nums;
+}
+main{
+max-width:650px;
+margin:auto;
+padding:calc(15px + env(safe-area-inset-top))
+14px calc(116px + env(safe-area-inset-bottom));
+}
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+}
+.logo{
+display:flex;
+align-items:center;
+gap:9px;
+font-size:21px;
+letter-spacing:-.9px;
+font-weight:900;
+}
+.mark{
+width:35px;height:35px;
+display:grid;place-items:center;
+background:linear-gradient(135deg,#38e3df,#8b5cf6);
+color:#080b14;
+border-radius:11px;
+font-size:22px;
+}
+.x{color:var(--cyan)}
+.small,small{
+font-size:11px;
+line-height:1.6;
+color:var(--muted);
+}
+.tag{
+border:1px solid #2b364e;
+border-radius:8px;
+padding:7px 10px;
+font:10px monospace;
+color:var(--cyan);
+background:#111b27;
+white-space:nowrap;
+}
+.card{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:18px;
+padding:15px;
+margin-top:12px;
+}
+.hero{
+background:
+radial-gradient(ellipse at 100% 0%,
+#252047,transparent 62%),
+linear-gradient(135deg,#101b26,#10131d);
+}
+.big{
+font-size:36px;
+font-weight:750;
+letter-spacing:-1.5px;
+margin:9px 0 3px;
+}
+.label{
+font-size:10px;
+font-weight:650;
+color:var(--muted);
+letter-spacing:1.3px;
+}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.cyan{color:var(--cyan)}
+.purple{color:var(--violet)}
+h2{
+font-size:17px;
+letter-spacing:-.4px;
+margin:0 0 12px;
+}
+h3{
+font-size:14px;
+margin:0;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:8px;
+margin-top:12px;
+}
+.stat{
+background:#0b1019;
+border:1px solid #1b2635;
+border-radius:12px;
+padding:11px;
+min-width:0;
+}
+.stat b{
+display:block;
+font-size:16px;
+margin-top:4px;
+overflow-wrap:anywhere;
+}
+button,a.button,input{
+font:inherit;
+font-size:13px;
+border:1px solid #29344a;
+background:#182136;
+padding:13px 10px;
+border-radius:12px;
+color:var(--text);
+width:100%;
+text-align:center;
+text-decoration:none;
+display:block;
+font-weight:650;
+}
+button:active,a.button:active{
+transform:scale(.98);
+}
+button:disabled{
+opacity:.45;
+}
+.primary{
+background:linear-gradient(110deg,#28dfd3,#62c3fe);
+color:#06151e;
+border:0;
+}
+.danger{
+color:var(--red);
+background:#291423;
+border-color:#462136;
+}
+.phantom{
+background:#ad98fa;
+color:#1b1035;
+border:none;
+}
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin-top:12px;
+}
+.item{
+padding:13px 0;
+border-bottom:1px solid var(--line);
+}
+.item:last-child{border:none}
+.market{
+display:grid;
+grid-template-columns:1.3fr 1fr .9fr;
+align-items:center;
+gap:7px;
+text-align:left;
+border:0;
+border-radius:0;
+background:none;
+border-bottom:1px solid #1d2637;
+padding:14px 0;
+}
+.market b{overflow-wrap:anywhere}
+.right{text-align:right}
+.ticker{
+margin:15px 0 0;
+font:10px monospace;
+color:var(--muted);
+letter-spacing:.2px;
+}
+.dot{
+width:7px;
+height:7px;
+background:var(--green);
+border-radius:50%;
+display:inline-block;
+margin-right:5px;
+box-shadow:0 0 10px #35e3a077;
+}
+.chart{
+height:135px;
+margin:10px 0;
+background:
+linear-gradient(#ffffff05 1px,transparent 1px),
+linear-gradient(90deg,#ffffff05 1px,transparent 1px);
+background-size:100% 33px,55px 100%;
+display:grid;
+place-items:center;
+}
+.chart svg{
+width:100%;
+height:100%;
+}
+.bar{
+height:4px;
+background:#212b3a;
+border-radius:10px;
+overflow:hidden;
+margin:12px 0;
+}
+.fill{
+height:100%;
+border-radius:10px;
+background:linear-gradient(90deg,#8b5cf6,#35e3de);
+transition:width .3s;
+}
+.decision{
+background:#0a101b;
+padding:12px;
+border-radius:12px;
+margin-top:12px;
+font-size:12px;
+line-height:1.6;
+}
+nav{
+position:fixed;
+bottom:0;
+left:50%;
+transform:translateX(-50%);
+width:min(100%,650px);
+background:#0c101af5;
+backdrop-filter:blur(22px);
+border-top:1px solid var(--line);
+display:grid;
+grid-template-columns:repeat(5,1fr);
+padding:10px 4px calc(10px + env(safe-area-inset-bottom));
+z-index:9;
+}
+nav button{
+background:none;
+border:none;
+color:#77859e;
+padding:5px 0;
+font-size:10px;
+}
+nav svg{
+display:block;
+margin:0 auto 6px;
+width:23px;
+height:23px;
+stroke:currentColor;
+stroke-width:1.7;
+fill:none;
+stroke-linecap:round;
+stroke-linejoin:round;
+}
+nav .active{color:var(--cyan)}
+#notice{
+color:#ffc77a;
+font-size:11px;
+line-height:1.6;
+margin-top:8px;
+}
+input{
+text-align:left;
+font-size:16px;
+background:#0a101b;
+margin-top:12px;
+}
+#address{
+overflow-wrap:anywhere;
+}
+#toast{
+position:fixed;
+left:5%;width:90%;
+top:calc(18px + env(safe-area-inset-top));
+padding:14px;
+color:var(--cyan);
+background:#132637;
+border:1px solid #225c68;
+border-radius:16px;
+z-index:50;
+font-size:13px;
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="toast" hidden></div>
+<main>
+
+<header class="row">
+<div class="logo">
+<div class="mark">V</div>
+VENOM <span class="x">X</span>
+</div>
+<span class="tag">SOLANA / PAPER</span>
+</header>
+
+<div class="ticker row">
+<span id="feed">CONNECTING TO MARKET</span>
+<span id="clock">—</span>
+</div>
+<div id="notice"></div>
+
+<section id="home">
+<div class="card hero">
+<div class="row">
+<span class="label">SIMULATED EQUITY</span>
+<span class="tag" id="mode">OFF</span>
+</div>
+<div class="big" id="total">$600.00</div>
+<div id="pl" class="green">$0.00</div>
+<div class="chart" id="equityChart"></div>
+<div class="grid">
+<div class="stat"><small>Markets</small>
+<b id="count">0</b></div>
+<div class="stat"><small>Positions</small>
+<b id="opens">0</b></div>
+<div class="stat"><small>Closed</small>
+<b id="closed">0</b></div>
+</div>
+</div>
+
+<div class="actions">
+<button class="primary" id="start">Start engine</button>
+<button class="danger" id="stop">Stop engine</button>
+</div>
+
+<div class="card">
+<div class="row">
+<h2>Market pulse</h2>
+<small>5M CHANGE</small>
+</div>
+<div id="preview"></div>
+</div>
+
+<div class="card">
+<h2>Strategy leaderboard</h2>
+<div id="leader"></div>
+</div>
+
+<div class="card">
+<h2>Execution feed</h2>
+<div id="activity"></div>
+</div>
+</section>
+
+<section id="pulse" hidden>
+<div class="card">
+<h2>Market discovery</h2>
+<small>
+Selected Solana profiles and boosts from DEX Screener.
+Not a complete list of new launches.
+</small>
+<input id="search" placeholder="Search token or paste mint"
+autocapitalize="off" spellcheck="false">
+<br>
+<button id="lookup">Find token</button>
+<div id="markets"></div>
+</div>
+</section>
+
+<section id="trade" hidden>
+<div class="card">
+<div class="row">
+<h2 id="symbol">Select market</h2>
+<span class="tag">OBSERVED</span>
+</div>
+<div class="big" id="price">—</div>
+<div id="change">—</div>
+<div id="priceChart" class="chart"></div>
+<small>
+Observed DEX Screener prices, not exchange tick data.
+</small>
+
+<div class="grid">
+<div class="stat"><small>Liquidity</small>
+<b id="liq">—</b></div>
+<div class="stat"><small>1h volume</small>
+<b id="vol">—</b></div>
+<div class="stat"><small>Market cap</small>
+<b id="cap">—</b></div>
+</div>
+
+<div id="mint" class="decision"></div>
+
+<div class="actions">
+<a id="dex" class="button" target="_blank"
+rel="noopener noreferrer"
+href="https://dexscreener.com/solana">
+Full chart ↗</a>
+<a id="pump" class="button" target="_blank"
+rel="noopener noreferrer"
+href="https://pump.fun/">
+Pump.fun ↗</a>
+</div>
+</div>
+
+<div class="card">
+<h2>Trading desk</h2>
+<div class="item row">
+<small>Order execution</small>
+<b class="purple">LOCKED</b>
+</div>
+<div class="item row">
+<small>Executable quote</small><b>—</b>
+</div>
+<div class="item row">
+<small>Price impact</small><b>—</b>
+</div>
+<div class="item row">
+<small>Minimum received</small><b>—</b>
+</div>
+<br>
+<button disabled>Real transaction unavailable</button>
+<br>
+<a class="button" href="https://jup.ag/"
+target="_blank" rel="noopener noreferrer">
+Open official Jupiter ↗</a>
+<p class="small">
+External platforms operate separately.
+VENOM X cannot submit real orders.
+</p>
+</div>
+</section>
+
+<section id="bots" hidden>
+<div id="agents"></div>
+<div class="card">
+<h2>Paper trade history</h2>
+<div id="history"></div>
+</div>
+</section>
+
+<section id="vault" hidden>
+<div class="card hero">
+<div class="row">
+<h2>Wallet vault</h2>
+<span class="tag">READ ONLY</span>
+</div>
+<div id="address" class="small">Not connected</div>
+<div id="balance" class="big">— SOL</div>
+<button class="phantom" id="connect">
+Connect Phantom
+</button>
+<p id="rpc" class="small">
+Open inside Phantom's built-in browser.
+</p>
+<button id="retry">Refresh SOL balance</button>
+<br>
+<a class="button" id="explorer"
+target="_blank" rel="noopener noreferrer"
+href="https://solscan.io/">Solscan ↗</a>
+</div>
+
+<div class="card">
+<h2>Platform access</h2>
+<a class="button" href="https://pump.fun/"
+target="_blank" rel="noopener noreferrer">
+Pump.fun ↗</a>
+<br>
+<a class="button" href="https://jup.ag/"
+target="_blank" rel="noopener noreferrer">
+Jupiter ↗</a>
+<br>
+<a class="button" href="https://dexscreener.com/solana"
+target="_blank" rel="noopener noreferrer">
+DEX Screener ↗</a>
+</div>
+
+<div class="card">
+<h2>Risk configuration</h2>
+<div class="item row">
+<small>Trading permission</small>
+<b class="red">NONE</b>
+</div>
+<div class="item row">
+<small>Daily pause threshold</small><b>−3%</b>
+</div>
+<div class="item row">
+<small>Drawdown shutdown</small><b>−15%</b>
+</div>
+<div class="item row">
+<small>Simulated costs</small><b>1.5% / side</b>
+</div>
+<div class="item row">
+<small>Fast polling target</small><b>5 seconds</b>
+</div>
+<p class="small">
+Loss limits are thresholds, not guaranteed exits.
+Browser storage is local. Keep one tab open.
+</p>
+<button id="export">Export paper trade records</button>
+</div>
+</section>
+
+<p class="small">
+VENOM X / EXPERIMENTAL BUILD 01<br>
+SIMULATED EXECUTION • NO TRANSACTION SIGNING
+</p>
+</main>
+
+<nav>
+<button data-tab="home" class="active">
+<svg viewBox="0 0 24 24">
+<path d="M3 10 12 3 21 10V21H15V14H9V21H3Z"/>
+</svg>Home</button>
+<button data-tab="pulse">
+<svg viewBox="0 0 24 24">
+<path d="M2 12H7L10 4L14 20L17 12H22"/>
+</svg>Pulse</button>
+<button data-tab="trade">
+<svg viewBox="0 0 24 24">
+<path d="M3 7H21L16 2M21 17H3L8 22"/>
+</svg>Trade</button>
+<button data-tab="bots">
+<svg viewBox="0 0 24 24">
+<rect x="4" y="6" width="16" height="14" rx="4"/>
+<path d="M12 6V2M8 12H9M15 12H16M9 16H15M2 10V16M22 10V16"/>
+</svg>Bots</button>
+<button data-tab="vault">
+<svg viewBox="0 0 24 24">
+<rect x="3" y="5" width="18" height="15" rx="3"/>
+<path d="M21 10H15V15H21M3 8L16 3"/>
+</svg>Vault</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const API="https://api.dexscreener.com";
+const SOL="So11111111111111111111111111111111111111112";
+const valid=/^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const KEY="venom-x-paper-01";
+const COST=.015;
+const day=()=>new Date().toISOString().slice(0,10);
+
+const configs=[
+["PULSE",1,.015,.055,.04,60,4,30000],
+["FLASH",2,.022,.07,.05,300,6,40000],
+["VIPER",2,.035,.10,.06,900,12,60000],
+["COBRA",3,.04,.12,.07,1800,20,75000],
+["ATLAS",3,.05,.15,.08,3600,40,100000],
+["GUARDIAN",0,0,0,0,0,0,0]
+];
+
+const initial=()=>({
+bots:configs.map(()=>({
+cash:100,pos:null,wins:0,trades:0,
+peak:100,dd:0,day:day(),base:100,
+pause:false,shutdown:false,cool:0
+})),
+trades:[],events:[],curve:[600]
+});
+
+let db=initial(),storage=true;
+
+try{
+const saved=localStorage.getItem(KEY);
+if(saved){
+const parsed=JSON.parse(saved);
+if(!Array.isArray(parsed.bots)||
+parsed.bots.length!==6||
+!Array.isArray(parsed.trades)||
+!Array.isArray(parsed.events)||
+!Array.isArray(parsed.curve))throw Error();
+db=parsed;
+}
+}catch{storage=false}
+
+let market=[],quotes=new Map(),series=new Map();
+let tracked=[SOL],chosen=SOL,selectedPair="";
+let running=false,busy=false,last=0,next=0;
+let discovery=0,failures=0,wallet=null;
+let toastTimer,connectionVersion=0;
+
+const usd=n=>Number.isFinite(n)?
+n.toLocaleString("en-US",{
+style:"currency",currency:"USD"
+}):"—";
+
+const compact=n=>Number.isFinite(n)?
+"$"+Intl.NumberFormat("en",{
+notation:"compact",maximumFractionDigits:2
+}).format(n):"—";
+
+const percent=n=>Number.isFinite(n)?
+(n*100).toFixed(2)+"%":"—";
+
+function esc(x){
+return String(x).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function toast(s){
+$("toast").textContent=s;
+$("toast").hidden=false;
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>$("toast").hidden=true,3500);
+}
+
+function save(){
+try{
+if(!storage)throw Error();
+localStorage.setItem(KEY,JSON.stringify(db));
+return true;
+}catch{
+storage=false;
+running=false;
+$("notice").textContent=
+"Storage unavailable. Engine disabled.";
+return false;
+}
+}
+
+function log(s){
+db.events.unshift({
+time:Date.now(),text:s
+});
+db.events=db.events.slice(0,100);
+toast(s);
+}
+
+function tab(id){
+for(const t of ["home","pulse","trade","bots","vault"])
+$(t).hidden=t!==id;
+document.querySelectorAll("nav button").forEach(b=>
+b.classList.toggle("active",b.dataset.tab===id)
+);
+window.scrollTo(0,0);
+}
+
+document.querySelectorAll("nav button").forEach(b=>
+b.onclick=()=>tab(b.dataset.tab)
+);
+
+async function get(path){
+const r=await fetch(API+path,{
+cache:"no-store",
+signal:AbortSignal.timeout(9000)
+});
+if(!r.ok)throw Error();
+return r.json();
+}
+
+async function discover(){
+const results=await Promise.allSettled([
+get("/token-profiles/latest/v1"),
+get("/token-boosts/latest/v1"),
+get("/token-boosts/top/v1")
+]);
+const found=new Set([SOL]);
+for(const r of results){
+if(r.status!=="fulfilled"||
+!Array.isArray(r.value))continue;
+for(const x of r.value){
+if(x.chainId==="solana"&&valid.test(x.tokenAddress||""))
+found.add(x.tokenAddress);
+}
+}
+if(found.size>1)tracked=[...found].slice(0,60);
+discovery=Date.now();
+}
+
+function normalize(p){
+const mint=p.baseToken?.address;
+const pair=p.pairAddress;
+const price=Number(p.priceUsd);
+
+if(!valid.test(mint||"")||
+!valid.test(pair||"")||
+!Number.isFinite(price)||price<=0)return null;
+
+return {
+mint,pair,price,
+symbol:String(p.baseToken.symbol||"?").slice(0,16),
+liq:Number(p.liquidity?.usd)||0,
+vol:Number(p.volume?.h1)||0,
+cap:Number(p.marketCap)||null,
+change:Number.isFinite(p.priceChange?.m5)?
+p.priceChange.m5:null,
+dex:String(p.dexId||""),
+time:Date.now()
+};
+}
+
+function observe(q){
+let a=series.get(q.pair)||[];
+if(a.length&&q.time-a.at(-1).time>25000)a=[];
+if(!a.length||q.time-a.at(-1).time>=4000)
+a.push({price:q.price,time:q.time});
+series.set(q.pair,a.slice(-160));
+}
+
+function movement(q,n){
+const a=series.get(q.pair)||[];
+if(a.length<n)return null;
+return a.at(-1).price/a.at(-n).price-1;
+}
+
+function quote(b){
+if(!b.pos)return null;
+const q=quotes.get(b.pos.pair);
+return q&&q.mint===b.pos.mint&&
+q.liq>=100&&Date.now()-q.time<20000?q:null;
+}
+
+function equity(b){
+if(!b.pos)return b.cash;
+const q=quote(b);
+return q?b.cash+b.pos.qty*q.price*(1-COST):null;
+}
+
+function risk(b,value){
+if(!Number.isFinite(value))return;
+if(b.day!==day()){
+b.day=day();
+b.base=value;
+b.pause=false;
+}
+b.peak=Math.max(b.peak,value);
+const dd=1-value/b.peak;
+b.dd=Math.max(b.dd,dd);
+if(value<=b.base*.97)b.pause=true;
+if(dd>=.15)b.shutdown=true;
+}
+
+function candidates(i){
+const c=configs[i];
+return market.filter(q=>
+q.liq>=c[7]&&q.vol>=5000&&
+Date.now()-q.time<15000&&
+(movement(q,c[6])??-Infinity)>=c[2]
+).sort((a,b)=>
+movement(b,c[6])-movement(a,c[6])
+);
+}
+
+function execute(){
+for(let i=0;i<5;i++){
+const b=db.bots[i],c=configs[i];
+const eq=equity(b);
+if(eq===null)continue;
+risk(b,eq);
+
+if(b.pos){
+const q=quote(b);
+if(!q)continue;
+const p=b.pos;
+const proceeds=p.qty*q.price*(1-COST);
+const change=proceeds/p.cost-1;
+
+const reason=b.shutdown?"Drawdown":
+b.pause?"Daily pause":
+change>=c[3]?"Take profit":
+change<=-c[4]?"Stop threshold":
+Date.now()-p.opened>=c[5]*1000?
+"Time exit":"";
+
+if(reason){
+const profit=proceeds-p.cost;
+b.cash+=proceeds;
+b.trades++;
+if(profit>0)b.wins++;
+
+db.trades.unshift({
+bot:c[0],symbol:p.symbol,mint:p.mint,
+pair:p.pair,entry:p.entry,exit:q.price,
+cost:p.cost,profit,reason,
+opened:p.opened,closed:Date.now()
+});
+db.trades=db.trades.slice(0,500);
+
+log(c[0]+" EXIT "+p.symbol+" "+usd(profit));
+b.pos=null;
+b.cool=Date.now()+30000;
+risk(b,b.cash);
+}
+continue;
+}
+
+if(b.pause||b.shutdown||
+Date.now()<b.cool||b.cash<c[1])continue;
+
+const q=candidates(i)[0];
+if(!q)continue;
+
+b.cash-=c[1];
+b.pos={
+symbol:q.symbol,mint:q.mint,
+pair:q.pair,entry:q.price,
+cost:c[1],
+qty:c[1]*(1-COST)/q.price,
+opened:Date.now()
+};
+
+risk(b,equity(b));
+log(c[0]+" PAPER BUY "+q.symbol+" "+usd(c[1]));
+}
+}
+
+async function scan(){
+if(busy||document.hidden)return;
+busy=true;
+
+try{
+if(Date.now()-discovery>90000)
+await discover();
+
+const open=db.bots.filter(b=>b.pos)
+.map(b=>b.pos.mint);
+
+const addresses=[...new Set(
+[...open,chosen,...tracked]
+)].slice(0,60);
+
+const requests=[];
+
+for(let i=0;i<addresses.length;i+=30)
+requests.push(get("/tokens/v1/solana/"+
+addresses.slice(i,i+30).join(",")));
+
+const results=await Promise.allSettled(requests);
+
+const fresh=new Map(),best=new Map();
+
+for(const r of results){
+if(r.status!=="fulfilled"||
+!Array.isArray(r.value))continue;
+
+for(const p of r.value){
+const q=normalize(p);
+if(!q||!addresses.includes(q.mint))continue;
+fresh.set(q.pair,q);
+const old=best.get(q.mint);
+if(!old||q.liq>old.liq)best.set(q.mint,q);
+}
+}
+
+const missing=[...new Set(db.bots
+.filter(b=>b.pos&&!fresh.has(b.pos.pair))
+.map(b=>b.pos.pair))];
+
+if(missing.length){
+try{
+const extra=await get(
+"/latest/dex/pairs/solana/"+missing.join(",")
+);
+for(const p of extra.pairs||[]){
+const q=normalize(p);
+if(q&&missing.includes(q.pair))
+fresh.set(q.pair,q);
+}
+}catch{}
+}
+
+if(!fresh.size)throw Error();
+
+quotes=fresh;
+market=[...best.values()].filter(q=>
+q.liq>0&&Date.now()-q.time<15000);
+
+for(const q of market)observe(q);
+
+for(const [key,a] of series){
+if(Date.now()-a.at(-1).time>600000)
+series.delete(key);
+}
+
+market.sort((a,b)=>
+(b.change??-Infinity)-(a.change??-Infinity)
+);
+
+last=Date.now();
+failures=0;
+
+if(running&&storage&&!document.hidden){
+execute();
+
+const values=db.bots.map(equity);
+if(values.every(Number.isFinite)){
+db.curve.push(values.reduce((a,b)=>a+b,0));
+db.curve=db.curve.slice(-360);
+}
+save();
+}
+
+$("feed").textContent=
+"DEXSCREENER · "+market.length+" MARKETS · "+
+new Date(last).toLocaleTimeString();
+
+}catch{
+failures++;
+market=[];
+quotes.clear();
+series.clear();
+$("feed").textContent="MARKET FEED UNAVAILABLE";
+}finally{
+busy=false;
+next=Date.now()+
+Math.min(60000,5000*Math.pow(2,Math.min(failures,4)));
+render();
+}
+}
+
+function chart(values){
+if(values.length<2)
+return '<small>Collecting observations...</small>';
+
+const lo=Math.min(...values),hi=Math.max(...values);
+
+const points=values.map((v,i)=>
+(i*320/(values.length-1))+","+
+(hi===lo?60:110-100*(v-lo)/(hi-lo))
+).join(" ");
+
+const color=values.at(-1)>=values[0]?
+"#36e5de":"#ff6184";
+
+return `<svg viewBox="0 0 320 120"
+preserveAspectRatio="none">
+<polygon points="0,120 ${points} 320,120"
+fill="${color}" opacity=".06"/>
+<polyline points="${points}" fill="none"
+stroke="${color}" stroke-width="2.1"
+stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+}
+
+function marketRows(list){
+if(!list.length)
+return '<p class="small">Waiting for market data...</p>';
+
+return `<div class="market label">
+<span>ASSET / PRICE</span>
+<span>LIQUIDITY</span>
+<span class="right">5 MIN</span></div>`+
+list.map(q=>`
+<button class="market" data-mint="${q.mint}"
+data-pair="${q.pair}">
+<div><b>${esc(q.symbol)}</b><br>
+<small>$${q.price.toPrecision(4)}</small></div>
+<div>${compact(q.liq)}<br>
+<small>${compact(q.vol)} vol</small></div>
+<div class="right ${q.change>=0?"green":"red"}">
+${q.change===null?"—":q.change.toFixed(2)+"%"}
+</div></button>`).join("");
+}
+
+function showSelected(){
+const q=market.find(x=>x.mint===chosen&&
+(!selectedPair||x.pair===selectedPair));
+
+$("symbol").textContent=q?q.symbol+" / USD":"Market unavailable";
+$("price").textContent=q?"$"+q.price.toPrecision(7):"—";
+$("change").textContent=q&&q.change!==null?
+q.change.toFixed(2)+"% · 5m":"—";
+$("change").className=q&&q.change<0?"red":"green";
+$("liq").textContent=compact(q?.liq);
+$("vol").textContent=compact(q?.vol);
+$("cap").textContent=compact(q?.cap);
+$("mint").textContent=chosen;
+
+$("priceChart").innerHTML=q?
+chart((series.get(q.pair)||[]).map(x=>x.price)):
+'<small>No current quote</small>';
+
+$("dex").href=q?
+"https://dexscreener.com/solana/"+q.pair:
+"https://dexscreener.com/solana";
+
+$("pump").href=q&&q.dex.toLowerCase().includes("pump")?
+"https://pump.fun/coin/"+q.mint:
+"https://pump.fun/";
+}
+
+document.addEventListener("click",e=>{
+const button=e.target.closest("[data-mint]");
+if(!button)return;
+
+chosen=button.dataset.mint;
+selectedPair=button.dataset.pair;
+showSelected();
+tab("trade");
+});
+
+$("lookup").onclick=()=>{
+const text=$("search").value.trim();
+
+if(valid.test(text)){
+chosen=text;
+selectedPair="";
+tab("trade");
+showSelected();
+scan();
+return;
+}
+
+const filtered=market.filter(q=>
+q.symbol.toLowerCase().includes(text.toLowerCase())
+);
+
+$("markets").innerHTML=marketRows(filtered);
+};
+
+function render(){
+const values=db.bots.map(equity);
+const known=values.every(Number.isFinite);
+const total=known?values.reduce((a,b)=>a+b,0):null;
+
+$("total").textContent=usd(total);
+$("pl").textContent=known?
+usd(total-600)+" · NET PAPER P&L":
+"Position quote missing";
+$("pl").className=known&&total<600?"red":"green";
+
+$("mode").textContent=running?"ACTIVE":"OFF";
+$("start").textContent=running?"Engine running":"Start engine";
+
+$("count").textContent=market.length;
+$("opens").textContent=db.bots.filter(b=>b.pos).length;
+$("closed").textContent=db.bots.reduce((a,b)=>a+b.trades,0);
+$("equityChart").innerHTML=chart(db.curve);
+
+if(storage){
+$("notice").textContent=
+!known?"Missing position quote. Equity unknown.":
+running?"Paper engine active · Keep page visible":
+"Engine off · Open paper positions are not managed.";
+}
+
+$("preview").innerHTML=marketRows(market.slice(0,5));
+
+const search=$("search").value.trim().toLowerCase();
+$("markets").innerHTML=marketRows(market.filter(q=>
+!search||q.symbol.toLowerCase().includes(search)||
+q.mint.toLowerCase()===search
+));
+
+showSelected();
+
+const rows=configs.map((c,i)=>({
+c,i,b:db.bots[i],eq:values[i]
+}));
+
+$("leader").innerHTML=[...rows]
+.sort((a,b)=>(b.eq??-1)-(a.eq??-1))
+.map(x=>`
+<div class="item row">
+<div><b>${x.c[0]}</b><br>
+<small>${x.i===5?"Cash benchmark":
+x.b.pos?"Position open":
+running?"Monitoring":"Stopped"}</small></div>
+<div class="right">
+<b>${usd(x.eq)}</b><br>
+<small class="${x.eq!==null&&x.eq<100?"red":"green"}">
+${x.eq===null?"—":usd(x.eq-100)}</small>
+</div></div>`).join("");
+
+$("agents").innerHTML=rows.map(x=>{
+const {c,i,b,eq}=x;
+
+const eligible=market.filter(q=>
+q.liq>=c[7]&&q.vol>=5000);
+
+const samples=Math.max(0,...eligible.map(q=>
+(series.get(q.pair)||[]).length));
+
+const progress=i===5?100:
+Math.min(100,100*samples/c[6]);
+
+let reason="Collecting market observations";
+
+if(i===5)reason="Holding $100 as cash benchmark.";
+else if(b.shutdown)reason="Drawdown shutdown.";
+else if(b.pause)reason="Daily pause threshold.";
+else if(!running)reason="Engine stopped.";
+else if(b.pos){
+const q=quote(b);
+reason=q?"Holding "+b.pos.symbol+
+" · "+usd(b.pos.qty*q.price*(1-COST)-b.pos.cost):
+"Open position has no fresh quote.";
+}
+else if(Date.now()<b.cool)reason="Post-trade cooldown.";
+else if(!eligible.length)reason="No eligible liquidity and volume.";
+else if(samples<c[6])
+reason="Collecting samples "+samples+"/"+c[6];
+else reason="Waiting for qualifying momentum.";
+
+return `<div class="card">
+<div class="row">
+<h2>${c[0]}</h2>
+<span class="tag">${i===5?"BENCHMARK":
+b.pos?"HOLDING":running?"MONITORING":"OFF"}</span>
+</div>
+<div class="big">${usd(eq)}</div>
+<div class="${eq!==null&&eq<100?"red":"green"}">
+${eq===null?"—":usd(eq-100)}
+</div>
+<div class="grid">
+<div class="stat"><small>Trades</small>
+<b>${b.trades}</b></div>
+<div class="stat"><small>Win rate</small>
+<b>${b.trades?
+(100*b.wins/b.trades).toFixed(0)+"%":"—"}</b></div>
+<div class="stat"><small>Max DD</small>
+<b>${percent(b.dd)}</b></div>
+</div>
+${i===5?"":`
+<div class="item row">
+<small>Paper order size</small><b>${usd(c[1])}</b>
+</div>
+<div class="item row">
+<small>Take profit / stop</small>
+<b>${percent(c[3])} / −${percent(c[4])}</b>
+</div>
+<div class="item row">
+<small>Holding target</small>
+<b>${c[5]}s</b>
+</div>`}
+<div class="decision">
+<span class="label">ENGINE DECISION</span><br>
+${esc(reason)}
+<div class="bar">
+<div class="fill" style="width:${progress}%"></div>
+</div>
+<small>Observation readiness</small>
+</div>
+</div>`;
+}).join("");
+
+$("activity").innerHTML=db.events.slice(0,8)
+.map(e=>`<div class="item">
+<small>${new Date(e.time).toLocaleTimeString()}</small>
+<br>${esc(e.text)}</div>`).join("")||
+'<small>No execution events.</small>';
+
+$("history").innerHTML=db.trades.slice(0,100)
+.map(t=>`<div class="item row">
+<div><b>${esc(t.bot)} / ${esc(t.symbol)}</b><br>
+<small>${esc(t.reason)} · ${
+new Date(t.closed).toLocaleTimeString()}</small></div>
+<b class="${t.profit>=0?"green":"red"}">
+${usd(t.profit)}</b></div>`).join("")||
+'<small>No completed trades.</small>';
+}
+
+$("start").onclick=()=>{
+if(running||!save())return;
+running=true;
+log("Paper engine activated.");
+save();
+render();
+scan();
+};
+
+$("stop").onclick=()=>{
+running=false;
+log("Engine stopped. Positions retained.");
+save();
+render();
+};
+
+async function balance(){
+if(!wallet)return;
+
+const version=connectionVersion;
+$("balance").textContent="Loading…";
+
+try{
+const r=await fetch(
+"https://api.mainnet-beta.solana.com",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+jsonrpc:"2.0",id:1,method:"getBalance",
+params:[wallet]
+}),
+signal:AbortSignal.timeout(10000)
+});
+
+if(!r.ok)throw Error("HTTP "+r.status);
+
+const d=await r.json();
+
+if(!Number.isFinite(d.result?.value))
+throw Error("RPC response error");
+
+if(version!==connectionVersion)return;
+
+$("balance").textContent=
+(d.result.value/1e9).toFixed(6)+" SOL";
+
+$("rpc").textContent=
+"Balance fetched from Solana public RPC.";
+
+}catch(e){
+if(version!==connectionVersion)return;
+
+$("balance").textContent="Unavailable";
+
+$("rpc").textContent=
+/^HTTP \d+$/.test(e.message)?
+"Public RPC returned "+e.message+
+". Check balance inside Phantom.":
+"RPC request failed or blocked. Verify in Phantom.";
+}
+}
+
+function resetWallet(){
+connectionVersion++;
+wallet=null;
+$("address").textContent="Not connected";
+$("balance").textContent="— SOL";
+$("connect").textContent="Connect Phantom";
+$("explorer").href="https://solscan.io/";
+$("rpc").textContent="Read-only wallet connection.";
+}
+
+const provider=window.phantom?.solana;
+
+$("connect").onclick=async()=>{
+if(!provider?.isPhantom){
+$("rpc").textContent=
+"Open VENOM X in Phantom's built-in browser.";
+return;
+}
+
+if(wallet){
+try{await provider.disconnect()}catch{}
+resetWallet();
+return;
+}
+
+try{
+const result=await provider.connect();
+wallet=result.publicKey.toString();
+connectionVersion++;
+$("address").textContent=wallet;
+$("connect").textContent="Disconnect Phantom";
+$("explorer").href="https://solscan.io/account/"+wallet;
+await balance();
+}catch{
+resetWallet();
+$("rpc").textContent="Connection cancelled or unavailable.";
+}
+};
+
+provider?.on?.("disconnect",resetWallet);
+provider?.on?.("accountChanged",resetWallet);
+
+$("retry").onclick=balance;
+
+$("export").onclick=()=>{
+const blob=new Blob([
+JSON.stringify(db.trades,null,2)
+],{type:"application/json"});
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="venom-x-paper-trades.json";
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+
+document.addEventListener("visibilitychange",()=>{
+if(!document.hidden)scan();
+});
+
+setInterval(()=>{
+const remaining=Math.max(0,next-Date.now());
+
+$("clock").textContent=busy?
+"FETCHING":Math.ceil(remaining/1000)+"s";
+
+if(last&&Date.now()-last>20000&&
+(market.length||quotes.size)){
+market=[];
+quotes.clear();
+$("feed").textContent="STALE MARKET FEED";
+render();
+}
+
+if(!busy&&!document.hidden&&remaining===0)scan();
+},1000);
+
+save();
+render();
+scan();
+</script>
+</body>
+</html>
